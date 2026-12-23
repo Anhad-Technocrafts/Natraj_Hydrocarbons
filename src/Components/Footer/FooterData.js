@@ -1,43 +1,20 @@
 export const FooterData = {
   logo: "/assets/img/nhc_logo_small.png",
-  newsletterText:
-    " Stay updated with our latest <br /> projects and gardening tips.",
+  logoUrl: "/",
   menus: [
-    {
-      title: "SUPPORT",
-      links: [
-        { label: "CONTACT US", url: "/contact" },
-        // { label: "", url: "#" },
-        // { label: "USER GUIDE", url: "/" },
-        // { label: "TESTIMONIAL", url: "/" },
-        // { label: "CUSTOMER", url: "/" },
-      ],
-    },
-    {
-      title: "LINKS",
-      links: [
-        { label: "ABOUT US", url: "/about" },
-        // { label: "INVESTORS", href: "/investors" },
-        // { label: "GALLERY", url: "/gallery" },
-        // { label: "PROJECTS", url: "/projects" },
-        // { label: "BLOG", url: "/blog" },
-      ],
-    },
-    {
-      title: "INDUSTRIES",
-      links: [
-        { label: "SUPER FUEL", url: "/superfuel" },
-        // { label: "", url: "#" },
-        // { label: "HOME GARDEN", url: "/services/services-details" },
-        // { label: "PLANT SELECTION", url: "/services/services-details" },
-        // { label: "HARDSCAPING", url: "/services/services-details" },
-        // { label: "PUBLIC GARDEN", url: "/services/services-details" },
-      ],
-    },
+    { title: "COMPANY", links: [
+      { label: "Investors", url: "/investors" },
+      { label: "About us", url: "/about" },
+    ] },
+    { title: "PRODUCTION", links: [
+      { label: "Super Fuel", url: "/superfuel" },
+      { label: "Technology", url: "/technology" },
+    ] },
+    { title: "GET IN TOUCH", links: [
+      { label: "Contact us", url: "/contact" },
+      { label: "Supply plastic", url: "/contact?topic=plastic" },
+    ] },
   ],
-  copyright: "Nataraj Hydrocarbons Private Limited © 2025. ALL RIGHTS RESERVED.",
-  bottomLinks: [
-    { label: "Powered with ❤️ by Anhad Technocrafts", url: "/" },
-    // { label: "TERMS & CONDITION", url: "/" },
-  ],
+  copyright: "© 2026 Nataraj Hydrocarbons Private Limited · CIN U74900WB2014PTC201450",
+  bottomLinks: [{ label: "Powered with ❤️ by Anhad Technocrafts", url: "/" }],
 };

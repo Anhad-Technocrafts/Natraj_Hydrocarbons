@@ -26,8 +26,8 @@
     border-radius: 24px;
     padding: clamp(22px, 3.5vw, 48px);
     font-size: clamp(15px, 1.4vw, 19px);
-    figcaption {font-size: 1.4em; font-weight: 700; margin-bottom: 24px;}
-    strong {float: right;}
+    .nhc-caption {font-size: 1.4em; font-weight: 700; margin-bottom: 24px;}
+    .nhc-legend {display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 8px;}
   }
   .nhc-track {
     clear: both;
@@ -35,7 +35,7 @@
     border-radius: 8px;
     margin: 8px 0 20px;
     background: #ffffff38;
-    span {display: block; width: 7.5%; height: 100%; background: #ffda75; border-radius: inherit;}
+    span {display: block;  height: 100%; background: #ffda75; border-radius: inherit;}
   }
   .nhc-target {background: repeating-linear-gradient(115deg,#ffda75 0 6px,transparent 6px 9px),#ffffff38;}
   .nhc-section {margin-top: clamp(48px, 7vw, 100px);}

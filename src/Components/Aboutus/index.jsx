@@ -82,7 +82,7 @@ export default function AboutUs({ data }) {
               ?
               <VideoModal
                 isTrue={toggle}
-                iframeSrc={data.video.videoUrl}
+                iframeSrc={iframeSrc}
                 handelClose={handelClose}
               />
               :

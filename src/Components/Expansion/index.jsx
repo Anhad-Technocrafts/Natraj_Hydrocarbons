@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./expansion.scss";
 
@@ -8,6 +9,39 @@ const milestones = [
   ["Further expansion", "Before building more plants, we need to show that a larger reactor can sustain the demo’s performance. We are also evaluating whether further purification could make our oil suitable for producing new plastic."],
 ];
 
+const comparisons = {
+  oil: ["Daily fuel oil output", "Batch plant", "≈ 7.5 tonnes", "100 tonnes", 7.5, "Our target is roughly 13 times today’s output."],
+  plastic: ["Daily plastic intake", "Continuous demo", "2.4 tonnes", "Up to 400 tonnes", 0.6, "The target assumes municipal waste. With industrial plastic, the planned intake is about 200 tonnes a day."],
+};
+
+function CapacityChart({ interactive }) {
+  const [metric, setMetric] = useState("oil");
+  const [heading, source, current, planned, percent, note] = comparisons[metric];
+  return (
+    <figure className="col-lg-6 mb-0">
+      <div className="nhc-output">
+        {interactive && (
+          <div className="nhc-switch" role="group" aria-label="Compare daily capacity">
+            {Object.keys(comparisons).map(key => (
+              <button key={key} type="button" aria-pressed={metric === key} onClick={() => setMetric(key)}>
+                {key === "oil" ? "Oil output" : "Plastic intake"}
+              </button>
+            ))}
+          </div>
+        )}
+        <div aria-live="polite" aria-atomic="true">
+          <div className="nhc-caption">{heading}</div>
+          <div className="nhc-legend">{source}<strong>{current}</strong></div>
+          <div className="nhc-track" aria-hidden="true"><span style={{ width: percent + "%" }} /></div>
+          <div className="nhc-legend">Planned plant<strong>{planned}</strong></div>
+          <div className="nhc-track nhc-target" aria-hidden="true" />
+          <small>{note}</small>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
 export default function Expansion({ detailed = false }) {
   return (
     <section className="nhc-expansion container" aria-labelledby="expansion-title">
@@ -15,7 +49,7 @@ export default function Expansion({ detailed = false }) {
         <div className="col-lg-6 pe-lg-5">
           <p className="nhc-label">Investor overview</p>
           <h2 id="expansion-title">
-            {detailed ? "A larger plant for existing demand" : "From batch reactors to continuous production"}
+            {detailed ? "Buyers want more than we can make" : "From 7.5 tonnes of oil a day to 100"}
           </h2>
           <p>
             {detailed
@@ -26,16 +60,7 @@ export default function Expansion({ detailed = false }) {
             {detailed ? "Explore our technology" : "Explore the expansion plan"} <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <figure className="col-lg-6 mb-0">
-          <div className="nhc-output">
-            <figcaption>Daily fuel oil output</figcaption>
-            <div>Current plant <strong>≈ 7.5 tonnes</strong></div>
-            <div className="nhc-track" aria-hidden="true"><span /></div>
-            <div>Planned plant <strong>100 tonnes</strong></div>
-            <div className="nhc-track nhc-target" aria-hidden="true" />
-            <small>Our target is roughly 13 times today’s output.</small>
-          </div>
-        </figure>
+        <CapacityChart interactive={detailed} />
       </div>
       {detailed && (
         <>
@@ -57,10 +82,10 @@ export default function Expansion({ detailed = false }) {
             <div className="col-lg-7">
               <p>We turn plastic that conventional recyclers cannot use into industrial fuel. We track the waste we process separately from carbon savings. Assessing our climate impact also means accounting for the emissions when customers burn the oil.</p>
               <p>Moyna’s ISCC PLUS certificate covered collection and pyrolysis from 27 October 2025 to 26 October 2026. Renewal is pending. We are also exploring approved uses for the solid char left after pyrolysis.</p>
-              <a className="nhc-link" href="mailto:info@nhcoil.com?subject=Investor%20enquiry">Contact us about the next plant →</a>
+              <Link className="nhc-link" to="/contact?topic=investing">Talk to the founders →</Link>
             </div>
           </div>
-          <h2 className="nhc-section">Investment news</h2>
+
         </>
       )}
     </section>

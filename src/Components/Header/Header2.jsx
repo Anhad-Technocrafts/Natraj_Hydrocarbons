@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const data = {
   // logo: "/assets/img/logo.svg",
@@ -8,20 +8,10 @@ const data = {
   menuItems: [
     { label: "INVESTORS", href: "/investors" },
     { label: "SUPER FUEL", href: "/superfuel" },
-    { label: "ABOUT US", href: "/about" },
     { label: "TECHNOLOGY", href: "/technology" },
+    { label: "ABOUT US", href: "/about" },
     { label: "CONTACT US", href: "/contact" },
-    // { label: "SERVICES", href: "/services" },
-    // { label: "PROJECTS", href: "/projects" },
-    // {
-    //   label: "MORE",
-    //   href: "/contact",
-    //   children: [
-    //     { label: "GALLERY", href: "/gallery" },
-    //     { label: "BLOG", href: "/blog" },
-    //     { label: "CONTACT US", href: "/contact" },
-    //   ],
-    // },
+
   ],
 };
 
@@ -67,7 +57,7 @@ const Header2 = () => {
             <div className="cs_main_header_in">
               <div className="cs_main_header_left">
                 <Link className="cs_site_branding" style={{ overflow: 'hidden', borderRadius: '20px' }} to={data.logoUrl}>
-                  <img src={data.logo} alt="Logo" />
+                  <img src={data.logo} alt="Nataraj Hydrocarbons home" />
                 </Link>
               </div>
               <div className="cs_main_header_center">
@@ -84,7 +74,7 @@ const Header2 = () => {
                             item.children ? "menu-item-has-children" : ""
                           }
                         >
-                          <Link to={item.href}><span className="textWhite">{item.label}</span></Link>
+                          <NavLink to={item.href} onClick={() => setIsShowMobileMenu(false)}><span className="textWhite">{item.label}</span></NavLink>
                           {item.children && (
                             <>
                               <ul
@@ -122,13 +112,16 @@ const Header2 = () => {
                       ))}
                     </ul>
                   </nav>
-                  <span
+                  <button
+                    type="button"
+                    aria-label="Menu"
+                    aria-expanded={isShowMobileMenu}
                     className={`cs_menu_toggle ${isShowMobileMenu && "cs_toggle_active"
                       }`}
                     onClick={() => setIsShowMobileMenu(!isShowMobileMenu)}
                   >
                     <span></span>
-                  </span>
+                  </button>
                 </div>
               </div>
               <div className="cs_main_header_right">
@@ -173,7 +166,7 @@ const Header2 = () => {
                     </svg>
                   </button>
                 </div> */}
-                <Link to="/contact">
+                <Link to="/contact?topic=fuel">
                   <div className="cus_header_action_btn cs_btn cs_style_1 cs_bold cs_heading_color cs_white_bg wow fadeInLeft aos-init aos-animate headerGetSuperFuelButton">
                     Get Super Fuel
                   </div>

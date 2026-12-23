@@ -1,3 +1,4 @@
+import { Story } from "../../Components/Story";
 import React from "react";
 import PageHeading from "../../Components/PageHeading";
 import AboutUs from "../../Components/Aboutus";
@@ -19,7 +20,7 @@ import Aos from "aos";
 
 const BreadcrumbsData = {
   backgroundImage: "/assets/img/about_heading_bg.jpg",
-  title: "ABOUT US",
+  title: "The people behind Trash to Tank.",
   breadcrumbs: [
     { label: "Home", link: "/" },
     { label: "About", active: true },
@@ -27,15 +28,11 @@ const BreadcrumbsData = {
 };
 
 const aboutUsData = {
-  title: `WHO<br><span>ARE WE?</span>`,
-
-  introduction:
-    "<span class='focused_first_para_letter_lightbg'>F</span>ounded in 2022, Nataraj Hydrocarbons was born from a shared mission: to convert plastic waste into a cleaner, high-performance industrial fuel — and do it at scale. Since then, we've grown into one of India's fastest-rising clean-tech fuel companies, backed by proven technology, industrial traction, and environmental urgency.",
-  introduction1:
-    "<span class='focused_first_para_letter_lightbg'>O</span>ur RDF Oil offers a sustainable, sulfur-free alternative to furnace oil and LDO — helping industries reduce emissions, cut fuel costs, and adopt circular economy practices without disrupting operations.",
-
+  title: "Why <span>Nataraj?</span>",
+  introduction: "Nataraj is the dancer who destroys and creates. That idea gave us our name. What one industry throws away can become the fuel another needs.",
+  introduction1: "In 2022, Rahul Bansal and Nitish Jain started with one batch reactor. Today our team makes industrial fuel at Moyna and runs a continuous demonstration unit alongside it.",
   video: {
-    videoUrl: "/assets/videos/nhc_feature_video.mp4",
+    url: "/assets/videos/nhc_feature_video.mp4",
     backgroundImage: "/assets/img/video_block_bg.jpg",
   },
   cta: {
@@ -91,20 +88,20 @@ const aboutUsData = {
 // };
 
 const teamMembersData = {
-  title: `Our Team <br>`,
+  title: `The founders`,
   subtitle: "FOUNDERS",
   teamMembers: [
     {
       img: "/assets/img/team_member_1.jpg",
       name: "Rahul Bansal",
-      role: "Director",
-      description: "<span class='focused_first_para_letter_lightbg'>Director</span>, brings over 15 years of experience in energy, cold storage, and hydrocarbon R&D. After earning his M.Sc. from Cranfield University, U.K., he turned his lifelong dream into a clean-energy business rooted in technical depth and sustainable impact.",
+      role: "Co-founder and Director",
+      description: "Rahul leads research and production. He designed and built the continuous reactor, drawing on his work in energy and hydrocarbon research and his MSc from Cranfield University.",
     },
     {
       img: "/assets/img/team_member_2.jpg",
       name: "Nitish Jain",
-      role: "Director",
-      description: "<span class='focused_first_para_letter_lightbg'>Director and Chartered Accountant</span>, brings financial acumen and over 13 years of experience in the plastic manufacturing industry. His expertise ensures efficient raw material sourcing and operational excellence — core pillars of NHC’s growth.",
+      role: "Co-founder and Director",
+      description: "A Chartered Accountant with over 13 years in plastics manufacturing, Nitish leads sales, purchasing and finance.",
     },
     // {
     //   img: "/assets/img/team_member_3.jpg",
@@ -182,47 +179,18 @@ const WorkingData = {
 // };
 
 const VisionUsData = {
-  title: `VISION`,
-
-  introduction:
-    "<span class='focused_first_para_letter_lightbg'>T</span>o Lead the Global Transition from Fossil Fuels to Clean, Circular, Waste-Derived Energy.",
-  introduction1:
-    "<span class='focused_first_para_letter_lightbg'>M</span>ake Plastic Pollution a Resource -- Not Crisis.",
-
-  // video: {
-  //   videoUrl: "https://www.youtube.com/embed/rRid6GCJtgc",
-  //   backgroundImage: "/assets/img/video_block_bg.jpg",
-  // },
-  // cta: {
-  //   backgroundImage: "/assets/img/cta_bg_3.jpg",
-  //   buttonUrl: "/projects",
-  //   buttonText: "Explore Projects",
-  // },
+  title: "Our vision",
+  introduction: "Give hard-to-recycle plastic a use close to where it’s collected.",
+  introduction1: "Start in West Bengal, then take what works to more plants.",
 };
 const MissionUsData = {
-  title: `MISSION`,
-
-  // introduction:
-  //   "To lead the global transition from fossil fuels to clean, circular, waste-derived energy — making plastic pollution a resource, not a crisis.",
-  introduction:
-    "<span class='focused_first_para_letter_lightbg'>T</span>o Produce High-Calorific, Sulfur-Free Fuel by Leveraging Non-Recyclable Plastic Waste.",
-  introduction1:
-    "<span class='focused_first_para_letter_lightbg'>D</span>rive both Industrial Performance and Environmental Restoraion and To Do It At Scale.",
-
-  // video: {
-  //   videoUrl: "https://www.youtube.com/embed/rRid6GCJtgc",
-  //   backgroundImage: "/assets/img/video_block_bg.jpg",
-  // },
-  // cta: {
-  //   backgroundImage: "/assets/img/cta_bg_3.jpg",
-  //   buttonUrl: "/projects",
-  //   buttonText: "Explore Projects",
-  // },
+  title: "Our mission",
+  introduction: "Make industrial fuel from the plastic that recyclers leave behind.",
+  introduction1: "Build a continuous process that can handle more waste every day.",
 };
-
 const ctaData = {
   backgroundImage: "/assets/img/cta_bg.jpg",
-  title: "POWER YOUR INDUSTRY <br />LOWER EMISSIONS & COSTS.",
+  title: "Work with us.",
   buttonText: "Contact Us",
   buttonUrl: "/contact",
 };
@@ -307,6 +275,11 @@ export default function AboutPage() {
         </div>
       </section>
       <TeamMember data={teamMembersData} />
+      <Story label="How we work" title="From the plant to the boardroom" items={[
+        ["Governance", "Nirmal Rajaram, Managing Partner of Altirra Ventures, serves as a non-executive director and supports business development."],
+        ["Independent testing", "We share measured fuel properties so buyers can judge the oil against their own requirements.", "/superfuel", "See the results"],
+        ["Moyna", "Our ISCC PLUS certificate covered collection and pyrolysis from 27 October 2025 to 26 October 2026. Renewal is underway.", "/investors", "Explore the next plant"],
+      ]} />
       {/* <BrandSection data={brandLogos} /> */}
       {/* <WorkSection1 data={WorkingData} /> */}
       {/* <CardSection data={cardData} /> */}

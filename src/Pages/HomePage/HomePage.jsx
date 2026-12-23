@@ -1,3 +1,4 @@
+import { Story, Plant } from "../../Components/Story";
 import Expansion from "../../Components/Expansion";
 import React from "react";
 import HeroSection from "../../Components/Hero";
@@ -13,35 +14,6 @@ import { pageTitle } from "../../helper";
 import { useEffect } from "react";
 import Aos from "aos";
 
-const heroData = {
-  // title: "FROM TRASH <b>TO SUPER FUEL</b>",
-  title: "NATARAJ HYDROCARBONS",
-  subtitle:
-    "Waste plastic in. Fuel oil out. We turn non-recyclable plastic into Super Fuel for factories. Our next plant aims to produce 100 tonnes of oil a day.",
-  btnText1: "Investor Overview",
-  btnUrl1: "/investors",
-  btnText2: "Download Brochure",
-  btnUrl2: "/assets/Nataraj_Hydrocarbons_Brochure.pdf",
-
-  funfact: {
-    number: "500+",
-    text: "Satisfied Clients",
-  },
-  box: {
-    title: "Hachioji Garden",
-    subtitle:
-      "We design Hachioji Garden as a part of our new Landscape Design Commission in the country.",
-    link: "/projects/hachioji-garden",
-  },
-  backgrounds: [
-    // "/assets/img/hero_custom_bg_1.png",
-    // "/assets/img/hero_bg.jpg",
-    // "/assets/img/hero_bg_4.jpg",
-    // "/assets/img/hero_bg_2.jpg",
-    // "/assets/img/hero_bg_4.jpg",
-  ],
-};
-
 const valueData = {
   sectionTitle: "VALUES",
   values: [
@@ -53,34 +25,34 @@ const valueData = {
 };
 
 const featureData = {
-  sectionTitle: "Why <br/><span>RDF</span> Fuel?",
-  buttonText: "Get Super Fuel",
-  buttonUrl: "/contact",
+  sectionTitle: "Why <br/><span>Super</span> Fuel?",
+  buttonText: "See fuel specs",
+  buttonUrl: "/superfuel",
   image: "/assets/img/oil_in_hand.png",
   features: [
     {
       icon: "fa6-solid:fire",
       title: "High Calorific Fuel",
       description:
-        "More energy per litre than traditional furnace oil or LDO.",
+        "Lab tests put the energy content at 11,030 kcal per kilogram.",
     },
     {
       icon: "fa6-solid:wind",
-      title: "Near-Zero Smoke",
+      title: "Tested by outside labs",
       description:
-        "Free from Sulphur Emissions. No pollution. Just high performance.",
+        "Ask for the reports from R.V. Briggs and SGS India.",
     },
     {
       icon: "fa6-solid:coins",
-      title: "Significant Cost Savings",
+      title: "Compare your costs",
       description:
-        "Efficient combustion = lower fuel bills and cleaner operations.",
+        "Run a trial to compare fuel use and cost per shift.",
     },
     {
       icon: "fa6-solid:recycle",
-      title: "Circular Economy in Action",
+      title: "A use for leftover plastic",
       description:
-        "Cleaning environment and enriching factories.",
+        "We use waste that conventional recyclers leave behind.",
     },
   ],
 };
@@ -104,12 +76,12 @@ const workingProcessData = {
     {
       title: "03 | Checks for Assured Quality",
       description:
-        "Stringent quality checks of fuel to ensure delivery of high-quality, high-calorie, low sulphuric fuel.",
+        "We check the oil before it leaves Moyna.",
     },
     {
       title: "04 | Deliver Fuel to Industry",
       description:
-        "Sulphur-free, high-energy clean fuel delivered directly to your industrial operations for cheaper, cleaner, low-pollution factory floor.",
+        "We deliver Super Fuel to factories that use industrial burners.",
     },
   ],
 };
@@ -178,8 +150,8 @@ const testimonialData = {
   sectionTitle: "TESTIMONIAL",
   testimonials: [
     {
-      text: `NHC offers not just a compelling business opportunity, but a critical environmental solution.`,
-      name: "NIRMAL RAJARAM",
+      text: `We believe NHC offers not just a compelling business opportunity, but a critical environmental solution.`,
+      name: "SEBASTIAN TOGELANG",
       designation: "Founding Partner, Rigel Capital",
     },
     // {
@@ -225,9 +197,9 @@ const testimonialData = {
 
 const ctaData = {
   backgroundImage: "/assets/img/cta_bg.jpg",
-  title: "POWER YOUR INDUSTRY WITH <br />LOWER EMISSIONS & COSTS.",
-  buttonText: "Get Super Fuel",
-  buttonUrl: "/contact",
+  title: "Ready to talk about the next plant?",
+  buttonText: "Talk to the founders",
+  buttonUrl: "/contact?topic=investing",
 };
 
 
@@ -246,9 +218,15 @@ export default function HomePage() {
   pageTitle("Nataraj Hydrocarbons");
   return (
     <>
-      <HeroSection data={heroData} />
+      <HeroSection />
       <ValueSection data={valueData} />
       <Expansion />
+      <Plant />
+      <Story label="Work with us" title="Where do you fit in?" items={[
+        ["I invest for impact", "See what it takes to grow from 7.5 tonnes of oil a day to 100.", "/investors", "Meet the project"],
+        ["I buy industrial fuel", "Compare the lab results with your current fuel and ask for a sample.", "/superfuel", "Explore Super Fuel"],
+        ["I have waste plastic", "Tell us what your factory or municipality collects and how much you have each month.", "/contact?topic=plastic", "Offer us plastic"],
+      ]} />
       <FeatureSection data={featureData} />
       <WorkingProcess data={workingProcessData} />
       {/* <ServicesSection data={servicesData} /> */}

@@ -6,6 +6,7 @@ import "aos/dist/aos.css";
 import "swiper/css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./sass/style.scss";
+import "./sass/revamp.scss";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

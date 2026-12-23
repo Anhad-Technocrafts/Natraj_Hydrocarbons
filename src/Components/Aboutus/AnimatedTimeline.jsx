@@ -85,24 +85,15 @@ const AnimatedTimeline = () => {
 
   return (
     <div style={containerStyle}>
-      <p style={headingStyle}>Born by Research. Backed by Results.</p>
-
-      <p style={textStyle}>
-        Founded by visionaries <strong>Rahul Bansal</strong> and <strong>Nitish Jain</strong>, 
-        Nataraj Hydrocarbons was built with a shared ambition to combat India’s plastic 
-        waste crisis with real-world, scalable innovation.
-      </p>
-
-      <p style={headingStyle2}>Timeline</p>
+      <p style={headingStyle}>From one reactor to a continuous line</p>
       <ul style={timelineStyle}>
         <div style={verticalLineStyle}></div>
 
         {[
-          { year: '2022', text: 'Founded in Kolkata by Rahul Bansal & Nitish Jain' },
-          { text: 'In-house pyrolysis reactors developed & tested' },
-          { text: 'Initial production capacity: 50,000 litres/month' },
-          { text: '100% repeat client orders from industrial buyers' },
-          { text: 'Now scaled to 150,000+ litres/month, expanding to 350,000 litres/month in FY26' },
+          { year: '2022', text: 'We start with a single 10-tonne batch reactor.' },
+          { year: '2025', text: 'Singapore’s Altirra Ventures, then called Rigel Capital, becomes our first outside investor.' },
+          { year: '2025–26', text: 'Moyna grows to three batch reactors, two of 15 tonnes and one of 10.' },
+          { year: 'Now', text: 'The continuous demo is running. We’re planning the first commercial plant.' },
         ].map((item, index) => (
           <li
             key={index}
@@ -118,10 +109,6 @@ const AnimatedTimeline = () => {
         ))}
       </ul>
 
-      <p style={textStyle}>
-        Together, they’ve created a company that doesn’t just promise change — it delivers it. 
-        Backed by repeat industrial clients and global investors, NHC is scaling up production and impact every month.
-      </p>
     </div>
   );
 };

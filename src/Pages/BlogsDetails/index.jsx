@@ -1,3 +1,4 @@
+import { Story } from "../../Components/Story";
 import Expansion from "../../Components/Expansion";
 import React from "react";
 // import PageHeading1 from "../../Components/PageHeading/PageHeading1";
@@ -14,7 +15,7 @@ const BreadcrumbsData = {
     { label: "Home", link: "/" },
     { label: "Investors", active: true },
   ],
-  title: "Investors",
+  title: "The small one is running.<br />The big one is next.",
 };
 
 const blogData = {
@@ -87,9 +88,9 @@ const blogData = {
 // };
 const ctaData = {
   backgroundImage: "/assets/img/cta_bg.jpg",
-  title: "DISCUSS OUR NEXT PLANT",
-  buttonText: "Contact Us",
-  buttonUrl: "/contact",
+  title: "Let’s talk about the next plant.",
+  buttonText: "Talk to the founders",
+  buttonUrl: "/contact?topic=investing",
 };
 
 export default function BlogDetailsPage() {
@@ -98,6 +99,12 @@ export default function BlogDetailsPage() {
     <>
       <PageHeading data={BreadcrumbsData} />
       <Expansion detailed />
+      <Story label="Beyond fuel" title="Where can the oil go next?" items={[
+        ["Back into plastic", "A petrochemical buyer has given two samples conditional approval. We’re testing further purification before we can supply a commercial order."],
+        ["Methanol", "We’re exploring whether gasification could turn waste into a feedstock for methanol production."],
+        ["Carbon credits", "We’re investigating how much carbon stays in solid char. A credible estimate depends on testing the char and tracking its final use."],
+      ]} />
+      <div className="container"><h2>Investment news</h2><p>Altirra Ventures invested in 2025 under its former name, Rigel Capital. Read the original announcement below.</p></div>
       <section>
         <div className="container">
           <div className="row">

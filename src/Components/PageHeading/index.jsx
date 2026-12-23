@@ -25,7 +25,6 @@ export default function PageHeading({ data }) {
           </ol>
           <h1
             className="cs_page_title mb-0 cs_fs_80"
-            data-aos="fade-up"
             dangerouslySetInnerHTML={{ __html: data.title }}
           ></h1>
         </div>

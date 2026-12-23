@@ -1,194 +1,83 @@
-import React, { useState, useEffect } from "react";
-import Button from '@mui/material/Button';
-import Alert from '@mui/material/Alert';
-import CheckIcon from '@mui/icons-material/Check';
+import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+
+const topics = {
+  investing: "Investing in the next plant",
+  fuel: "Buying Super Fuel",
+  plastic: "Supplying waste plastic",
+  technology: "Technology",
+  other: "Something else",
+};
 
 export default function ContactSection({ data }) {
+  const [params] = useSearchParams();
+  const selected = params.get("topic");
+  const [status, setStatus] = useState("");
 
-  const [contactName, setContactName] = useState("");
-  const [contactEmail, setContactEmail] = useState("");
-  const [contactMobile, setContactMobile] = useState("");
-
-  const [contactMsg, setContactMsg] = useState("");
-  const [isEmailSend, setIsEmailSend] = useState(false);
-  const [successMsg, setSuccessMsg] = useState(null);
-
-
-  useEffect(() => {
-    if (isEmailSend) {
-      setTimeout(() => {
-        setIsEmailSend(false);
-        setSuccessMsg(null);
-      }, 3000);
-    }
-  }, [isEmailSend])
-
-
-  const logSubmit = async (event) => {
+  async function submit(event) {
     event.preventDefault();
-    // let data = {
-    //   name: contactName,
-    //   email: contactEmail,
-    //   msg: contactMsg
-    // }
-    setIsEmailSend(true);
-    let payload = {
-      "email": [contactEmail],
-      // "subject": "Test Email from Lambda",
-      "body": contactMsg,
-      "name": contactName,
-      "mobile": contactMobile
+    const form = event.currentTarget;
+    const { topic, name, company, email, mobile, message } = Object.fromEntries(new FormData(form));
+    const subject = topics[topic];
+    const body = [name, company, email, mobile, "", message].join("\n");
+    if (event.nativeEvent.submitter?.value !== "send") {
+      window.location.href = "mailto:info@nhcoil.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      setStatus("draft");
+      return;
     }
+    setStatus("sending");
     try {
-      // https://lgjvl2ad3vvyk6prrmd5u3w7jm0ngpnr.lambda-url.ap-south-1.on.aws/
-      const response = await fetch('https://6jv4whxrlzhwkbmiuhvkp2f2gu0qsqcv.lambda-url.ap-south-1.on.aws/', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
+      const response = await fetch("https://6jv4whxrlzhwkbmiuhvkp2f2gu0qsqcv.lambda-url.ap-south-1.on.aws/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: [email], name, mobile, body: [subject, company, message].join("\n") }),
       });
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      const result = await response.json();
-      console.log('Success:', result);
-      setSuccessMsg(result.message)
-      document.getElementById("cs_form").reset();
-      // Handle successful response (e.g., clear form, update state)
-    } catch (error) {
-      console.error('Error:', error);
-      // Handle errors (e.g., display error message)
+      if (!response.ok) throw new Error();
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
     }
-    // console.log(`Form Submitted! Timestamp: `, data);
   }
 
-
   return (
-    <section>
-      <div className="cs_height_100 cs_height_lg_70" />
-      <div className="container">
-        <div className="row cs_gap_y_40">
-          <div className="col-lg-5">
-            <div className="cs_map">
-              <iframe id="map" src={data.locationUrl} allowFullScreen="" />
+    <section className="container nhc-story nhc-contact">
+      <div className="row gy-5">
+        <div className="col-lg-7 pe-lg-5">
+          <h2>Write to us</h2>
+          <form onSubmit={submit}>
+            <label>What’s it about?
+              <select key={selected} name="topic" defaultValue={Object.hasOwn(topics, selected) ? selected : "investing"}>
+                {Object.entries(topics).map(([key, value]) => <option key={key} value={key}>{value}</option>)}
+              </select>
+            </label>
+            <label>Your name<input required name="name" autoComplete="name" /></label>
+            <label>Company or municipality<input name="company" autoComplete="organization" /></label>
+            <label>Email<input name="email" required type="email" autoComplete="email" /></label>
+            <label>Phone or WhatsApp (optional)<input name="mobile" type="tel" autoComplete="tel" /></label>
+            <label>Message<textarea name="message" rows={5} required placeholder="For fuel or plastic, include the monthly quantity and your location." /></label>
+            <div className="nhc-actions">
+              <button className="nhc-button" type="submit" value="draft" disabled={status === "sending"}>Prepare my email ↗</button>
+              <button className="nhc-send" type="submit" value="send" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send via website"}</button>
             </div>
-          </div>
-          <div className="col-lg-7">
-            <div className="cs_pl_40 relative">
-              <div className="cs_section_heading cs_style_4 cs_mb_25">
-                <h2
-                  className="cs_section_title cs_fs_32 cs_bold mb-0"
-                  dangerouslySetInnerHTML={{ __html: data.mapTitle }}
-                ></h2>
-              </div>
-              <div className="relative">
-                <form
-                  action="" //https://api.web3forms.com/submit
-                  method="POST"
-                  className="row cs_gap_y_24"
-                  id="cs_form"
-                  onSubmit={logSubmit}
-                >
-                  <input
-                    type="hidden"
-                    name="access_key"
-                    defaultValue="cd98b256-0db3-478c-ab28-1ec94f80447c"
-                  />
-                  <div className="col-lg-12">
-                    <input
-                      type="text"
-                      name="name"
-                      className="cs_form_field"
-                      placeholder="Name"
-                      required=""
-                      onChange={(e) => setContactName(e.target.value)}
-                    />
-                  </div>
-                  <div className="col-sm-6">
-                    <input
-                      type="email"
-                      name="email"
-                      className="cs_form_field"
-                      placeholder="Email"
-                      required=""
-                      onChange={(e) => setContactEmail(e.target.value)}
-
-                    />
-                  </div>
-                  <div className="col-sm-6">
-                    <input
-                      type="number"
-                      name="mobile"
-                      className="cs_form_field"
-                      placeholder="Mobile/WhatsApp"
-                      required=""
-                      onChange={(e) => setContactMobile(e.target.value)}
-
-                    />
-                  </div>
-                  <div className="col-lg-12">
-                    <textarea
-                      className="cs_form_field"
-                      name="message"
-                      placeholder="Message"
-                      rows={5}
-                      required=""
-                      defaultValue={""}
-                      onChange={(e) => setContactMsg(e.target.value)}
-                    />
-                  </div>
-                  <div className="col-lg-12">
-                    <Button
-                      fullWidth
-                      loading={isEmailSend}
-                      loadingPosition="end"
-                      className="cs_btn cs_style_1 cs_type_1 cs_bold cs_heading_bg cs_white_color w-100"
-                      type="submit"
-                    >
-                      {data.formButtonText}
-                    </Button>
-                    {/* <button
-                    className="cs_btn cs_style_1 cs_type_1 cs_bold cs_heading_bg cs_white_color w-100"
-                    type="submit"
-                  >
-                    {data.formButtonText}
-                  </button> */}
-                    {/* <div id="cs_result" className="cs_heading_color" /> */}
-                  </div>
-                </form>
-                {successMsg &&
-                  <div className="alertMsgDiv">
-                    <Alert icon={<CheckIcon fontSize="inherit" />} severity="success">
-                      <b>{successMsg}</b>
-                    </Alert>
-                  </div>
-                }
-                <div className="cs_height_60 cs_height_lg_40" />
-              </div>
-              <div className="cs_section_heading cs_style_4 cs_mb_25">
-                <h2
-                  className="cs_section_title cs_fs_32 cs_bold mb-0"
-                  dangerouslySetInnerHTML={{ __html: data.sectionTitle }}
-                ></h2>
-              </div>
-              <ul className="cs_contact_info cs_mp_0">
-                {data.contactList.map((item, index) => (
-                  <li key={index}>
-                    <p className="mb-0">{item.label}</p>
-                    <h4
-                      className="mb-0 cs_fs_20 cs_bold"
-                      dangerouslySetInnerHTML={{ __html: item.value }}
-                    ></h4>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
+            <p role="status" className="mt-3">{{
+              sent: "Thanks, your enquiry was submitted.",
+              error: "We couldn’t submit your message. Please email info@nhcoil.com.",
+              draft: "Send the draft from your email app. If it didn’t open, email info@nhcoil.com directly.",
+            }[status]}</p>
+          </form>
+        </div>
+        <div className="col-lg-5">
+          <h3>Investors and technology</h3><p>Rahul Bansal, Co-founder and Director</p>
+          <h3>Fuel sales and plastic supply</h3><p>Nitish Jain, Co-founder and Director</p>
+          <p><a href="mailto:info@nhcoil.com">info@nhcoil.com</a><br />
+            <a href="tel:+919831016957">+91 98310 16957</a><br />
+            <a href="tel:+919831022021">+91 98310 22021</a></p>
+          <h3>Our plant</h3><p>Moyna, Purba Bardhaman, West Bengal</p>
+          <h3>Registered office</h3><address>7A Bentinck Street, Old Wing, 1st Floor, Kolkata 700001, West Bengal, India</address>
+          <iframe title="Bentinck Street, Kolkata" loading="lazy" src={data.locationUrl} allowFullScreen />
         </div>
       </div>
-      <div className="cs_height_100 cs_height_lg_70" />
     </section>
   );
 }
