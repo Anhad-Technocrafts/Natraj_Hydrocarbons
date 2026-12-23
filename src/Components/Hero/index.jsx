@@ -11,9 +11,9 @@ export default function HeroSection() {
             <h1>Waste plastic in.<br /><em>Fuel oil out.</em></h1>
           </div>
           <div>
-            <p>We turn plastic that recyclers can’t use into oil that runs factories. Next up, a plant designed to produce 13 times as much oil.</p>
+            <p>We turn waste plastic into industrial fuel oil in West Bengal, India. Our next plant aims to produce 13 times as much oil.</p>
             <div className="nhc-actions">
-              <Link className="nhc-button" to="/investors">See what’s next <span aria-hidden="true">↗</span></Link>
+              <Link className="nhc-button" to="/investors/">See what’s next <span aria-hidden="true">↗</span></Link>
               <a href="/assets/Nataraj_Hydrocarbons_Brochure.pdf" target="_blank" rel="noreferrer">Download brochure ↓</a>
             </div>
           </div>

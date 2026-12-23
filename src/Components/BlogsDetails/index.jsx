@@ -6,7 +6,7 @@ export default function BlogDetailsSection({ data }) {
     <div className="col-lg-8">
       <div className="cs_post cs_style_1 cs_type_1">
         <div className="cs_post_thumb cs_radius_15">
-          <img src={data.postThumb} alt="Post" className="w-100 cs_radius_15" />
+          <img src={data.postThumb} alt="Rigel Capital investment in Nataraj Hydrocarbons" className="w-100 cs_radius_15" />
         </div>
         <div className="cs_post_info">
           <div className="cs_post_meta cs_style_1 cs_ternary_color cs_semi_bold cs_primary_font">

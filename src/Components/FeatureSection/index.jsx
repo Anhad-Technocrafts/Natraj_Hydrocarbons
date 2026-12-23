@@ -25,7 +25,7 @@ export default function FeatureSection({ data }) {
         <div className="row align-items-end cs_gap_y_50">
           <div className="col-lg-4">
             <div className="cs_img_box cs_style_1" data-aos="fade-right">
-              <img src={data.image} alt="Feature" />
+              <img src={data.image} alt="Sample of NHC Super Fuel industrial pyrolysis oil" loading="lazy" />
             </div>
           </div>
           <div className="col-lg-8">

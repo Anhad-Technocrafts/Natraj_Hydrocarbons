@@ -2,7 +2,6 @@ import ErrorSection from "../../Components/Error_404";
 import Footer from "../../Components/Footer/Footer";
 import Header from "../../Components/Header/Header";
 import PageHeading from "../../Components/PageHeading";
-import { pageTitle } from "../../helper";
 
 const Error404 = () => {
   const BreadcrumbsData = {
@@ -22,7 +21,6 @@ const Error404 = () => {
     buttonText: "Return Home",
     buttonLink: "/",
   };
-  pageTitle("Error");
   return (
     <>
       {/* Start Header Section */}

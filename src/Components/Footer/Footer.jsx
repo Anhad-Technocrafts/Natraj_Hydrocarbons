@@ -60,7 +60,7 @@ export default function Footer() {
                 <img
                   data-aos="zoom-in"
                   src={data.logo}
-                  alt="Logo"
+                  alt="Nataraj Hydrocarbons home"
                   className="wow zoomIn"
                 />
                 </Link>

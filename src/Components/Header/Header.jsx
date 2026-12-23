@@ -7,12 +7,12 @@ const data = {
   logoUrl: "/",
   menuItems: [
     { label: "HOME", href: "/" },
-    { label: "INVESTORS", href: "/investors" },
-    { label: "SUPER FUEL", href: "/superfuel" },
-    { label: "TECHNOLOGY", href: "/technology" },
-    { label: "ABOUT US", href: "/about" },
-    { label: "PRESS", href: "/press" },
-    { label: "CONTACT US", href: "/contact" },
+    { label: "INVESTORS", href: "/investors/" },
+    { label: "SUPER FUEL", href: "/superfuel/" },
+    { label: "TECHNOLOGY", href: "/technology/" },
+    { label: "ABOUT US", href: "/about/" },
+    { label: "PRESS", href: "/press/" },
+    { label: "CONTACT US", href: "/contact/" },
 
   ],
 };
@@ -168,7 +168,7 @@ const Header = () => {
                     </svg>
                   </button>
                 </div> */}
-                <Link to="/contact?topic=fuel">
+                <Link to="/contact/?topic=fuel">
                   <div className="cus_header_action_btn cs_btn cs_style_1 cs_bold cs_heading_color cs_white_bg wow fadeInLeft aos-init aos-animate headerGetSuperFuelButton">
                     Get Super Fuel
                   </div>

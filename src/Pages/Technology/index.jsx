@@ -1,6 +1,5 @@
 import { TechnologyIntro, ProcessLine } from "../../Components/Illustrations";
 import { FuelReport, Story } from "../../Components/Story";
-import { pageTitle } from "../../helper";
 import CTASection from "../../Components/CTASection";
 
 
@@ -71,7 +70,7 @@ const ctaData = {
   backgroundImage: "/assets/img/cta_bg.jpg",
   title: "Have a technical question?",
   buttonText: "Contact Us",
-  buttonUrl: "/contact?topic=technology",
+  buttonUrl: "/contact/?topic=technology",
 };
 
 
@@ -87,7 +86,6 @@ export default function TechnologyPage() {
     return () => Aos.refreshHard(); // Cleanup function
   }, []);
 
-  pageTitle("Technology | NHC");
   return (
     <>
       <TechnologyIntro />
@@ -113,9 +111,9 @@ export default function TechnologyPage() {
       </section>
       <div className="nhc-mint">
         <Story label="After purification" title="One oil, several possible destinations" items={[
-          ["Today", "Factories use our oil in industrial heating applications.", "/superfuel", "Explore Super Fuel"],
+          ["Today", "Factories use our oil in industrial heating applications.", "/superfuel/", "Explore Super Fuel"],
           ["Next", "Purified oil could replace some crude-derived naphtha in new plastics. SGS measured 138 mg/kg of organic chloride in June 2026. We’re testing how to reduce chlorine, silicon and metals further."],
-          ["Further ahead", "Export markets and methanol production are possibilities we’re exploring.", "/investors", "See the expansion plan"],
+          ["Further ahead", "Export markets and methanol production are possibilities we’re exploring.", "/investors/", "See the expansion plan"],
         ]} />
       </div>
       <CTASection data={ctaData} />

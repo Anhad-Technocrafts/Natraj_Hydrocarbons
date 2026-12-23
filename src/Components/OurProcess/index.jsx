@@ -1,5 +1,4 @@
 export default function OurProcess({ data }) {
-    console.log(data)
     return (
         <section className="ourProcessComponent">
             <div className="cs_height_60 cs_height_lg_50" style={{marginBottom:'3px'}} />

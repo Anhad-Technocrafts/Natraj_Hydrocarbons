@@ -58,7 +58,7 @@ export default function Expansion({ detailed = false }) {
                 ? "One industrial customer has asked for more oil each month than our entire plant produces. To serve larger orders, we plan to move from processing one batch at a time to feeding plastic into a running reactor."
                 : "Our three reactors at Moyna run at capacity between maintenance stops. With buyers asking for more Super Fuel, we’ve built a continuous demonstration reactor and are planning our first commercial line."}
             </p>
-            <Link className="nhc-link" to={detailed ? "/technology" : "/investors"}>
+            <Link className="nhc-link" to={detailed ? "/technology/" : "/investors/"}>
               {detailed ? "Explore our technology" : "Explore the expansion plan"} <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -85,13 +85,13 @@ export default function Expansion({ detailed = false }) {
               <div className="col-lg-5">
                 <p className="nhc-label">Environmental impact</p>
                 <h2>7,280 tonnes of waste plastic processed</h2>
-                <Link className="nhc-link" to="/superfuel">See how factories use Super Fuel →</Link>
+                <Link className="nhc-link" to="/superfuel/">See how factories use Super Fuel →</Link>
               </div>
               <div className="col-lg-7">
                 <p>We turn plastic that conventional recyclers cannot use into industrial fuel. We track the waste we process separately from carbon savings. Assessing our climate impact also means accounting for the emissions when customers burn the oil.</p>
                 <p>We’re evaluating approved uses for the solid char left after pyrolysis.</p>
                 <Certificate />
-                <Link className="nhc-link" to="/contact?topic=investing">Talk to the founders →</Link>
+                <Link className="nhc-link" to="/contact/?topic=investing">Talk to the founders →</Link>
               </div>
             </div>
           </section>

@@ -5,7 +5,6 @@ import React from "react";
 import PageHeading from "../../Components/PageHeading";
 import ContactSection from "../../Components/Contact";
 import CardSection from "../../Components/CardSection";
-import { pageTitle } from "../../helper";
 
 export default function ContactPage() {
 
@@ -40,7 +39,6 @@ export default function ContactPage() {
   //   title: "MAKE YOUR DREAM <br /> GARDEN INTO REALITY",
   //   buttonLink: "/projects",
   // };
-  pageTitle("Contact | NHC");
   return (
     <>
       <PageHeading data={BreadcrumbsData} />

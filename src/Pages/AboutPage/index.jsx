@@ -10,7 +10,6 @@ import TeamMember from "../../Components/Team";
 import BrandSection from "../../Components/BrandSection";
 import WorkSection1 from "../../Components/WorksSection/WorkSection1";
 import CardSection from "../../Components/CardSection";
-import { pageTitle } from "../../helper";
 import CTASection from "../../Components/CTASection";
 import AnimatedTimeline from "../../Components/Aboutus/AnimatedTimeline";
 import CoreValuesSection from "../../Components/Aboutus/CoreValuesSection";
@@ -184,7 +183,7 @@ const ctaData = {
   backgroundImage: "/assets/img/cta_bg.jpg",
   title: "Work with us.",
   buttonText: "Contact Us",
-  buttonUrl: "/contact",
+  buttonUrl: "/contact/",
 };
 
 export default function AboutPage() {
@@ -199,7 +198,6 @@ export default function AboutPage() {
     return () => Aos.refreshHard(); // Cleanup function
   }, []);
 
-  pageTitle("About Us | NHC");
   return (
     <>
       <Bengal />
@@ -272,8 +270,8 @@ export default function AboutPage() {
       </div>
       <Story label="How we work" title="From the plant to the boardroom" items={[
         ["Governance", "Nirmal Rajaram, Managing Partner of Altirra Ventures, serves as a non-executive director and supports business development."],
-        ["Independent testing", "We share measured fuel properties so buyers can judge the oil against their own requirements.", "/superfuel", "See the results"],
-        ["Moyna", "Our plant has West Bengal Pollution Control Board consent and NHC is MSME registered. Our ISCC PLUS certificate covered collection and pyrolysis from 27 October 2025 to 26 October 2026. Renewal is underway.", "/investors", "Explore the next plant"],
+        ["Independent testing", "We share measured fuel properties so buyers can judge the oil against their own requirements.", "/superfuel/", "See the results"],
+        ["Moyna", "Our plant has West Bengal Pollution Control Board consent and NHC is MSME registered. Our ISCC PLUS certificate covered collection and pyrolysis from 27 October 2025 to 26 October 2026. Renewal is underway.", "/investors/", "Explore the next plant"],
       ]}><Certificate /></Story>
       {/* <BrandSection data={brandLogos} /> */}
       {/* <WorkSection1 data={WorkingData} /> */}

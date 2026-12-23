@@ -13,7 +13,6 @@ const iconStyle = {
 
 
 export default function OurTechApart({ data }) {
-    console.log(data)
     return (
         <section className="ourTechApartComponent">
             <div className="cs_height_100 cs_height_lg_70" style={{marginBottom: '10px'}} />

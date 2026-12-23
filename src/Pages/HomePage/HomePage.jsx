@@ -9,7 +9,6 @@ import ServicesSection from "../../Components/ServicesSection";
 import TestimonialSection from "../../Components/TestimonialSection";
 import WorksSection from "../../Components/WorksSection";
 import CTASection from "../../Components/CTASection";
-import { pageTitle } from "../../helper";
 
 import { useEffect } from "react";
 import Aos from "aos";
@@ -27,7 +26,7 @@ const valueData = {
 const featureData = {
   sectionTitle: "Why <br/><span>Super</span> Fuel?",
   buttonText: "See fuel specs",
-  buttonUrl: "/superfuel",
+  buttonUrl: "/superfuel/",
   image: "/assets/img/oil_in_hand.png",
   features: [
     {
@@ -199,7 +198,7 @@ const ctaData = {
   backgroundImage: "/assets/img/cta_bg.jpg",
   title: "Ready to talk about the next plant?",
   buttonText: "Talk to the founders",
-  buttonUrl: "/contact?topic=investing",
+  buttonUrl: "/contact/?topic=investing",
 };
 
 
@@ -215,7 +214,6 @@ export default function HomePage() {
     return () => Aos.refreshHard(); // Cleanup function
   }, []);
 
-  pageTitle("Nataraj Hydrocarbons");
   return (
     <>
       <HeroSection />
@@ -227,9 +225,9 @@ export default function HomePage() {
         <Plant />
         <div className="nhc-audience">
           <Story label="Work with us" title="Where do you fit in?" items={[
-            ["I invest for impact", "See what it takes to grow from 7.5 tonnes of oil a day to 100.", "/investors", "Meet the project"],
-            ["I buy industrial fuel", "Compare the lab results with your current fuel and ask for a sample.", "/superfuel", "Explore Super Fuel"],
-            ["I have waste plastic", "Tell us what your factory or municipality collects and how much you have each month.", "/contact?topic=plastic", "Offer us plastic"],
+            ["I invest for impact", "See what it takes to grow from 7.5 tonnes of oil a day to 100.", "/investors/", "Explore the investment plan"],
+            ["I buy industrial fuel", "Compare Super Fuel with furnace oil and LDO, check lab results and request a sample.", "/superfuel/", "Explore Super Fuel"],
+            ["I have waste plastic", "Tell us what your factory or municipality collects and how much you have each month.", "/contact/?topic=plastic", "Offer us plastic"],
           ]} />
         </div>
         <FeatureSection data={featureData} />

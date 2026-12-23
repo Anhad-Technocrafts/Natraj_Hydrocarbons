@@ -8,7 +8,7 @@ export function FuelHero() {
         <h1>Fuel oil made from waste plastic.</h1>
         <p>Factories use our pyrolysis oil, also called RDF oil, in place of furnace oil and light diesel oil.</p>
         <div className="nhc-actions">
-          <Link className="nhc-button" to="/contact?topic=fuel">Ask for a quote ↗</Link>
+          <Link className="nhc-button" to="/contact/?topic=fuel">Ask for a quote ↗</Link>
           <a href="/assets/Nataraj_Hydrocarbons_Brochure.pdf">Download brochure ↓</a>
         </div>
       </div>

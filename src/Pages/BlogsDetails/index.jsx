@@ -1,6 +1,5 @@
 import BlogDetailsSection from "../../Components/BlogsDetails";
 import PageHeading from "../../Components/PageHeading";
-import { pageTitle } from "../../helper";
 
 
 const BreadcrumbsData = {
@@ -15,7 +14,7 @@ const BreadcrumbsData = {
 const blogData = {
   postThumb: "/assets/img/Social-Media-PostWebsite-Article-for-Nataraj-Hydrocarbons-Private-Limited.png",
   date: "24 June 2025",
-  category: { title: "Press", url: "/press" },
+  category: { title: "Press", url: "/press/" },
 
   title: "Rigel Capital Invests in Nataraj Hydrocarbons Private Limited to Tackle Plastic Waste Through Clean Fuel Innovation",
   content: [
@@ -53,7 +52,6 @@ const blogData = {
 };
 
 export default function Press() {
-  pageTitle("Press | NHC");
   return (
     <>
       <PageHeading data={BreadcrumbsData} />

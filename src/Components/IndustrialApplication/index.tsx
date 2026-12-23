@@ -1,5 +1,4 @@
 export default function IndustrialApplicationComponent({ data }) {
-    console.log(data)
     return (
         <section className="industrialApplicationComponent wow fadeInUp" data-aos="fade-up">
             <div className="cs_height_56 cs_height_lg_35" />
@@ -28,7 +27,7 @@ export default function IndustrialApplicationComponent({ data }) {
                 </div>
                 <div className="technologyBrochureBtnContainer mt-4">
                     <a
-                        href={'/contact'}
+                        href='/contact/?topic=fuel'
                         target="_self"
                         rel="noopener noreferrer"
                         data-aos="fade-left"
