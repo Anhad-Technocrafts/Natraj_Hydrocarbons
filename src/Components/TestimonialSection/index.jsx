@@ -16,7 +16,7 @@ export default function TestimonialSection({ data }) {
   }, []);
 
   return (
-    <section className="cs_gray_bg">
+    <section className="cs_white_bg">
       <div className="cs_height_100 cs_height_lg_70" />
       <div className="container">
         <div className="text-center">

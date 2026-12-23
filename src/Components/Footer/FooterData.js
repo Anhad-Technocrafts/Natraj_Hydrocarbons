@@ -2,16 +2,16 @@ export const FooterData = {
   logo: "/assets/img/nhc_logo_small.png",
   logoUrl: "/",
   menus: [
-    { title: "COMPANY", links: [
+    { title: "Company", links: [
       { label: "Investors", url: "/investors" },
       { label: "Press", url: "/press" },
       { label: "About us", url: "/about" },
     ] },
-    { title: "PRODUCTION", links: [
+    { title: "Production", links: [
       { label: "Super Fuel", url: "/superfuel" },
       { label: "Technology", url: "/technology" },
     ] },
-    { title: "GET IN TOUCH", links: [
+    { title: "Get In Touch", links: [
       { label: "Contact us", url: "/contact" },
       { label: "Supply plastic", url: "/contact?topic=plastic" },
     ] },

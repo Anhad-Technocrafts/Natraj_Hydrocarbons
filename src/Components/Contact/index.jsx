@@ -70,14 +70,19 @@ export default function ContactSection({ data }) {
           </form>
         </div>
         <div className="col-lg-5">
-          <h3>Investors and technology</h3><p>Rahul Bansal, Co-founder and Director</p>
-          <h3>Fuel sales and plastic supply</h3><p>Nitish Jain, Co-founder and Director</p>
-          <p><a href="mailto:info@nhcoil.com">info@nhcoil.com</a><br />
-            <a href="tel:+919831016957">+91 98310 16957</a><br />
-            <a href="tel:+919831022021">+91 98310 22021</a></p>
-          <h3>Our plant</h3><p>Moyna, Purba Bardhaman, West Bengal</p>
-          <h3>Registered office</h3><address>7A Bentinck Street, Old Wing, 1st Floor, Kolkata 700001, West Bengal, India</address>
-          <iframe title="Bentinck Street, Kolkata" loading="lazy" src={data.locationUrl} allowFullScreen />
+          <aside className="nhc-contact-details" aria-label="Contact details">
+            <h3>Investors and technology</h3><p>Rahul Bansal, Co-founder and Director</p>
+            <h3>Fuel sales and plastic supply</h3><p>Nitish Jain, Co-founder and Director</p>
+            <h3>Email</h3>
+            <p><a href="mailto:info@nhcoil.com">info@nhcoil.com</a></p>
+            <h3>Mobile</h3>
+            <p>
+              <a href="tel:+919831016957">+91 98310 16957</a><br />
+              <a href="tel:+919831022021">+91 98310 22021</a></p>
+            <h3>Our plant</h3><p>Moyna, Purba Bardhaman, West Bengal</p>
+            <h3>Registered office</h3><address>7A Bentinck Street, Old Wing, 1st Floor, Kolkata 700001, West Bengal, India</address>
+            <iframe title="Bentinck Street, Kolkata" loading="lazy" src={data.locationUrl} allowFullScreen />
+          </aside>
         </div>
       </div>
     </section>

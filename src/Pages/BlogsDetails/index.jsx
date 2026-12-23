@@ -57,10 +57,16 @@ export default function Press() {
   return (
     <>
       <PageHeading data={BreadcrumbsData} />
-      <article className="container nhc-story">
-        <p className="nhc-kicker">Investment news</p>
-        <p>Altirra Ventures invested in 2025 under its former name, Rigel Capital. Figures and plans in this announcement reflect the original publication date.</p>
-        <div className="row"><BlogDetailsSection data={blogData} /></div>
+      <article>
+        <div className="nhc-warm">
+          <div className="container nhc-band">
+            <p className="nhc-kicker">Investment news</p>
+            <p className="mb-0">Altirra Ventures invested in 2025 under its former name, Rigel Capital. Figures and plans in this announcement reflect the original publication date.</p>
+          </div>
+        </div>
+        <div className="container nhc-story">
+          <div className="row"><BlogDetailsSection data={blogData} /></div>
+        </div>
       </article>
     </>
   );

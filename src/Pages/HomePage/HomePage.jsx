@@ -15,11 +15,11 @@ import { useEffect } from "react";
 import Aos from "aos";
 
 const valueData = {
-  sectionTitle: "VALUES",
+  sectionTitle: "Production at a glance",
   values: [
-    { value: '7,280', text: "Tonnes of Plastic Waste Processed" },
-    { value: '7.5', text: "Tonnes of Oil Produced per Day" },
-    { value: '100', text: "Tonnes of Oil per Day Planned" },
+    { value: '7,280', text: "Tonnes of plastic waste processed" },
+    { value: '7.5', text: "Tonnes of oil produced per day" },
+    { value: '100', text: "Tonnes of oil per day planned" },
     // { value: '0*', text: "Sulphur in Every Litre" }
   ],
 };
@@ -60,7 +60,7 @@ const featureData = {
 const workingProcessData = {
   sectionTitle: "From <span>Trash to Tank</span> - How It Works",
 
-  subtitle: "HOW IT WORKS",
+  subtitle: "How It Works",
   logo: "/assets/img/nhc_logo_small_no_bg.png",
   steps: [
     {
@@ -147,11 +147,11 @@ const workingProcessData = {
 // };
 
 const testimonialData = {
-  sectionTitle: "TESTIMONIAL",
+  sectionTitle: "Testimonial",
   testimonials: [
     {
       text: `We believe NHC offers not just a compelling business opportunity, but a critical environmental solution.`,
-      name: "SEBASTIAN TOGELANG",
+      name: "Sebastian Togelang",
       designation: "Founding Partner, Rigel Capital",
     },
     // {
@@ -220,14 +220,20 @@ export default function HomePage() {
     <>
       <HeroSection />
       <ValueSection data={valueData} />
-      <Expansion />
-      <Plant />
-      <Story label="Work with us" title="Where do you fit in?" items={[
-        ["I invest for impact", "See what it takes to grow from 7.5 tonnes of oil a day to 100.", "/investors", "Meet the project"],
-        ["I buy industrial fuel", "Compare the lab results with your current fuel and ask for a sample.", "/superfuel", "Explore Super Fuel"],
-        ["I have waste plastic", "Tell us what your factory or municipality collects and how much you have each month.", "/contact?topic=plastic", "Offer us plastic"],
-      ]} />
-      <FeatureSection data={featureData} />
+      <div className="nhc-home-sections">
+        <div className="nhc-warm">
+          <Expansion />
+        </div>
+        <Plant />
+        <div className="nhc-audience">
+          <Story label="Work with us" title="Where do you fit in?" items={[
+            ["I invest for impact", "See what it takes to grow from 7.5 tonnes of oil a day to 100.", "/investors", "Meet the project"],
+            ["I buy industrial fuel", "Compare the lab results with your current fuel and ask for a sample.", "/superfuel", "Explore Super Fuel"],
+            ["I have waste plastic", "Tell us what your factory or municipality collects and how much you have each month.", "/contact?topic=plastic", "Offer us plastic"],
+          ]} />
+        </div>
+        <FeatureSection data={featureData} />
+      </div>
       <WorkingProcess data={workingProcessData} />
       {/* <ServicesSection data={servicesData} /> */}
       <TestimonialSection data={testimonialData} />

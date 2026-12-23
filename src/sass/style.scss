@@ -302,9 +302,7 @@
 }
 .ourProcessComponent .ourProcessStepCol p{
   font-size: 18px;
-  color: #F9FBF3;
-  opacity: 0;
-  transition: ease-in-out 0.5s;
+  color: var(--nhc-deep);
 }
 .ourProcessComponent .ourProcessStepCol:hover{
   background-color: #007C74;
@@ -314,7 +312,7 @@
   color: #fff;
 }
 .ourProcessComponent .ourProcessStepCol:hover p{
-  opacity: 1;
+  color: #fff;
 }
 .ourTechApartComponent .d-flex{
   // gap: 42px;

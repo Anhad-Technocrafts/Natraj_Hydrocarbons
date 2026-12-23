@@ -6,6 +6,7 @@ const data = {
   logo: "/assets/img/nhc_logo_small.png",
   logoUrl: "/",
   menuItems: [
+    { label: "HOME", href: "/" },
     { label: "INVESTORS", href: "/investors" },
     { label: "SUPER FUEL", href: "/superfuel" },
     { label: "TECHNOLOGY", href: "/technology" },

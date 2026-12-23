@@ -85,7 +85,7 @@ const AnimatedTimeline = () => {
 
   return (
     <div style={containerStyle}>
-      <p style={headingStyle}>From one reactor to a continuous line</p>
+      <p style={headingStyle}>From One Reactor To A Continuous Line</p>
       <ul style={timelineStyle}>
         <div style={verticalLineStyle}></div>
 

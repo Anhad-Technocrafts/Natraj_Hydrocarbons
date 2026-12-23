@@ -91,59 +91,33 @@ export default function TechnologyPage() {
   return (
     <>
       <TechnologyIntro />
-      <section>
+      <section className="nhc-warm nhc-tech-group">
         <div className="container">
-          <div className="cs_slider cs_style_1 cs_slider_gap_24">
-            <div className="cs_section_heading cs_style_2 cs_color_1">
-              <h2
-                className="cs_section_title cs_fs_80 mb-0"
-                data-aos="fade-down"
-                dangerouslySetInnerHTML={{ __html: "From plastic to oil in four steps" }}
-              />
-            </div>
-            {/* <p className="cs_section_title cs_fs_32 mb-0 stepNumberText" data-aos="fade-down">In 4 Steps</p> */}
-          </div>
+          <h2 className="cs_section_title cs_fs_80 mb-0" data-aos="fade-down">From Plastic To Oil In Four Steps</h2>
         </div>
+        <ProcessLine />
+        <OurProcess data={ourProcessData} />
       </section>
-      <ProcessLine />
-      <OurProcess data={ourProcessData} />
-      <section>
+      <section className="nhc-tech-group">
         <div className="container">
-          <div className="cs_height_100 cs_height_lg_70" />
-          <div className="cs_slider cs_style_1 cs_slider_gap_24">
-            <div className="cs_section_heading cs_style_2 cs_color_1">
-              <h2
-                className="cs_section_title cs_fs_80 mb-0"
-                data-aos="fade-down"
-                dangerouslySetInnerHTML={{ __html: `What keeps the oil flowing?` }}
-              />
-            </div>
-          </div>
+          <h2 className="cs_section_title cs_fs_80 mb-0" data-aos="fade-down">What Keeps The Oil Flowing?</h2>
         </div>
+        <OurTechApart data={ourTechApartData} />
       </section>
-      <OurTechApart data={ourTechApartData} />
       <FuelReport />
-      <section>
-        <div className="container">          
-            <div className="cs_height_100 cs_height_lg_70" />
-             <div className="cs_height_100 cs_height_lg_70" />
-          <div className="cs_slider cs_style_1 cs_slider_gap_24">
-            <div className="cs_section_heading cs_style_2 cs_color_1">
-              <h2
-                className="cs_section_title cs_fs_80 mb-0"
-                data-aos="fade-down"
-                dangerouslySetInnerHTML={{ __html: `Industrial  <br /><span>Application</span>` }}
-              />
-            </div>
-          </div>
+      <section className="nhc-tech-group">
+        <div className="container">
+          <h2 className="cs_section_title cs_fs_80 mb-0" data-aos="fade-down">Industrial Applications</h2>
         </div>
+        <IndustrialApplicationComponent data={industrialApplicationData} />
       </section>
-      <IndustrialApplicationComponent data={industrialApplicationData} />
-      <Story label="After purification" title="One oil, several possible destinations" items={[
-        ["Today", "Factories use our oil in industrial heating applications.", "/superfuel", "Explore Super Fuel"],
-        ["Next", "Purified oil could replace some crude-derived naphtha in new plastics. SGS measured 138 mg/kg of organic chloride in June 2026. We’re testing how to reduce chlorine, silicon and metals further."],
-        ["Further ahead", "Export markets and methanol production are possibilities we’re exploring.", "/investors", "See the expansion plan"],
-      ]} />
+      <div className="nhc-mint">
+        <Story label="After purification" title="One oil, several possible destinations" items={[
+          ["Today", "Factories use our oil in industrial heating applications.", "/superfuel", "Explore Super Fuel"],
+          ["Next", "Purified oil could replace some crude-derived naphtha in new plastics. SGS measured 138 mg/kg of organic chloride in June 2026. We’re testing how to reduce chlorine, silicon and metals further."],
+          ["Further ahead", "Export markets and methanol production are possibilities we’re exploring.", "/investors", "See the expansion plan"],
+        ]} />
+      </div>
       <CTASection data={ctaData} />
     </>
   );

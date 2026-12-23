@@ -13,22 +13,22 @@ const serviceDetailsData = {
   iconBoxes: [
     {
       iconClass: "fa6-solid:hand-holding-droplet",
-      title: "Industrial boilers",
+      title: "Industrial Boilers",
     },
     {
-      iconClass: "fa6-solid:utensils",
+      iconClass: "fa6-solid:industry",
       title: "Manufacturing & Heavy Industries",
     },
     {
-      iconClass: "fa6-solid:vials",
+      iconClass: "fa6-solid:shirt",
       title: "Textiles & Garments"
     },
     {
-      iconClass: "fa6-solid:feather",
-      title: " Metal & Forging Plants",
+      iconClass: "fa6-solid:hammer",
+      title: "Metal & Forging Plants",
     },
     {
-      iconClass: "fa6-solid:seedling",
+      iconClass: "fa6-solid:flask",
       title: "Chemical Processing Units",
     },
     // {
@@ -44,17 +44,19 @@ export default function ServiceDetailsPage() {
     <>
       <FuelHero />
       <ServiceDetailsSection data={serviceDetailsData} />
-      <FuelReport />
+      <FuelReport warm />
       <Story label="Applications" title="Where factories use Super Fuel" items={[
         ["Steel and metal", "Reheating metal, forging and starting furnaces."],
         ["Textiles", "Boilers and process heat in textile and garment units."],
         ["Chemicals", "Industrial burners in plants that currently use furnace oil or LDO."],
       ]} />
-      <Story label="Before you switch" title="Try it in your plant" items={[
-        ["Check your burner", "Share your burner model, current fuel and monthly consumption and location so we can discuss viscosity and pricing."],
-        ["Review storage", "With a typical flash point around 35 °C, Super Fuel is flammable. Ask for the safety data sheet and have your safety team review the fuel’s flash point and your storage arrangements."],
-        ["Start with a trial", "Compare heat output and operating cost over a shift before placing a larger order.", "/contact?topic=fuel", "Ask for a quote"],
-      ]} />
+      <div className="nhc-mint">
+        <Story label="Before you switch" title="Try it in your plant" items={[
+          ["Check your burner", "Share your burner model, current fuel and monthly consumption and location so we can discuss viscosity and pricing."],
+          ["Review storage", "With a typical flash point around 35 °C, Super Fuel is flammable. Ask for the safety data sheet and have your safety team review the fuel’s flash point and your storage arrangements."],
+          ["Start with a trial", "Compare heat output and operating cost over a shift before placing a larger order.", "/contact?topic=fuel", "Ask for a quote"],
+        ]} />
+      </div>
     </>
   );
 }

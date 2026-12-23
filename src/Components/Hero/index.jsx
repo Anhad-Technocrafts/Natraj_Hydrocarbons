@@ -19,7 +19,7 @@ export default function HeroSection() {
           </div>
         </div>
         <ReactCompareSlider
-          className="nhc-compare" position={18}
+          className="nhc-compare" position={50}
           itemOne={<ReactCompareSliderImage src="/assets/img/waste_plastic_hero.png" alt="Waste plastic" />}
           itemTwo={<ReactCompareSliderImage src="/assets/img/nhc_fuel_to_factory_hero.png" alt="Super Fuel tanker delivering oil to a factory" />}
         />

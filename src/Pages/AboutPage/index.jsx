@@ -81,7 +81,7 @@ const aboutUsData = {
 
 const teamMembersData = {
   title: `The founders`,
-  subtitle: "FOUNDERS",
+  subtitle: "Founders",
   teamMembers: [
     {
       img: "/assets/img/team_member_1.jpg",
@@ -209,34 +209,35 @@ export default function AboutPage() {
         <FeatureSection data={featureData} />
       </div> */}
       {/* <hr className="conditional_pageflow_hr" /> */}
-      <section>
-        <div className="cs_height_100 cs_height_lg_70" />
-        <div className="container">
-          <div className="cs_slider cs_style_1 cs_slider_gap_24">
-            <div className="cs_section_heading cs_style_2 cs_color_1">
-              <h2
-                className="cs_section_title cs_fs_80 mb-0"
-                data-aos="fade-down"
-                dangerouslySetInnerHTML={{ __html: "Our Purpose" }}
-              />
+      <div className="nhc-purpose">
+        <section>
+          <div className="cs_height_100 cs_height_lg_70" />
+          <div className="container">
+            <div className="cs_slider cs_style_1 cs_slider_gap_24">
+              <div className="cs_section_heading cs_style_2 cs_color_1">
+                <h2
+                  className="cs_section_title cs_fs_80 mb-0"
+                  data-aos="fade-down"
+                  dangerouslySetInnerHTML={{ __html: "Our Purpose" }}
+                />
 
-              <div className="cs_section_right">
-                <h3
-                  className="cs_brackets_title cs_normal cs_fs_16 mb-0"
-                  dangerouslySetInnerHTML={{ __html: "Vision and Mission" }}
-                ></h3>
+                <div className="cs_section_right">
+                  <h3
+                    className="cs_brackets_title cs_normal cs_fs_16 mb-0"
+                    dangerouslySetInnerHTML={{ __html: "Vision and Mission" }}
+                  ></h3>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-      <Vission data={VisionUsData} />
-      <Vission data={MissionUsData} />
+        </section>
+        <Vission data={VisionUsData} />
+        <Vission data={MissionUsData} />
+      </div>
       <CoreValuesSection />
       {/* <hr className="conditional_pageflow_hr" /> */}
 
-      {/* Our Story Stuff/ Timeline */}
-      <section>
+      <section className="nhc-timeline">
         <div className="cs_height_100 cs_height_lg_70" />
         <div className="container">
           <div className="cs_slider cs_style_1 cs_slider_gap_24">
@@ -266,7 +267,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <TeamMember data={teamMembersData} />
+      <div className="nhc-mint">
+        <TeamMember data={teamMembersData} />
+      </div>
       <Story label="How we work" title="From the plant to the boardroom" items={[
         ["Governance", "Nirmal Rajaram, Managing Partner of Altirra Ventures, serves as a non-executive director and supports business development."],
         ["Independent testing", "We share measured fuel properties so buyers can judge the oil against their own requirements.", "/superfuel", "See the results"],

@@ -38,8 +38,7 @@ const iconStyle = {
 
 export default function CoreValuesSection() {
   return (
-    <section className="coreValuesSection">
-      <div className="cs_height_100 cs_height_lg_70" />
+    <section className="coreValuesSection nhc-mint">
       <div className="cs_height_100 cs_height_lg_70" />
       <div className="container">
         <div className="cs_section_heading cs_style_2 cs_color_1">
