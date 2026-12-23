@@ -1,3 +1,4 @@
+import Expansion from "../../Components/Expansion";
 import React from "react";
 // import PageHeading1 from "../../Components/PageHeading/PageHeading1";
 // import Sidebar from "../../Components/Sidebar/Sidebar";
@@ -16,75 +17,10 @@ const BreadcrumbsData = {
   title: "Investors",
 };
 
-const SidebarData = {
-  categoriesData: {
-    category: "Categories",
-
-    categories: [
-      { name: "Corporate", url: "/category/corporate" },
-      { name: "Company", url: "/category/company" },
-      { name: "Search Engine", url: "/category/search-engine" },
-      { name: "Information", url: "/category/information" },
-      { name: "Painting", url: "/category/painting" },
-    ],
-  },
-
-  recentPostsData: {
-    recentPost: "Recent Posts",
-
-    recentPosts: [
-      {
-        title: "How to studio setup...",
-        date: "15 Aug 2022",
-        image: "/assets/img/post_1.jpg",
-        url: "/post/how-to-studio-setup",
-      },
-      {
-        title: "Creative people mind...",
-        date: "15 Aug 2022",
-        image: "/assets/img/post_2.jpg",
-        url: "/post/creative-people-mind",
-      },
-      {
-        title: "AI take over human...",
-        date: "15 Aug 2022",
-        image: "/assets/img/post_3.jpg",
-        url: "/post/ai-takeover-human",
-      },
-    ],
-  },
-
-  archivesData: {
-    archive: "Archives",
-
-    archives: [
-      { name: "Archives", url: "/archives" },
-      { name: "15 Aug 2025", url: "/archives/2025-08-15" },
-      { name: "20 Sep 2024", url: "/archives/2024-09-20" },
-      { name: "11 Dec 2023", url: "/archives/2023-12-11" },
-      { name: "25 Jun 2022", url: "/archives/2022-06-25" },
-    ],
-  },
-
-  tagsData: {
-    tag: "Tags",
-
-    tags: [
-      { name: "Business", url: "/blog" },
-      { name: "Agency", url: "/tag/agency" },
-      { name: "Artwork", url: "/tag/artwork" },
-      { name: "Marketing", url: "/tag/marketing" },
-      { name: "Information", url: "/tag/information" },
-      { name: "Design", url: "/tag/design" },
-      { name: "Wordpress", url: "/tag/wordpress" },
-    ],
-  },
-};
-
 const blogData = {
   postThumb: "/assets/img/Social-Media-PostWebsite-Article-for-Nataraj-Hydrocarbons-Private-Limited.png",
   date: "24 June 2025",
-  category: { title: "Investors", url: "/" },
+  category: { title: "Investors", url: "/investors" },
 
   title: "Rigel Capital Invests in Nataraj Hydrocarbons Private Limited to Tackle Plastic Waste Through Clean Fuel Innovation",
   content: [
@@ -151,7 +87,7 @@ const blogData = {
 // };
 const ctaData = {
   backgroundImage: "/assets/img/cta_bg.jpg",
-  title: "POWER YOUR INDUSTRY <br />LOWER EMISSIONS & COSTS.",
+  title: "DISCUSS OUR NEXT PLANT",
   buttonText: "Contact Us",
   buttonUrl: "/contact",
 };
@@ -161,8 +97,8 @@ export default function BlogDetailsPage() {
   return (
     <>
       <PageHeading data={BreadcrumbsData} />
+      <Expansion detailed />
       <section>
-        <div className="cs_height_100 cs_height_lg_70" />
         <div className="container">
           <div className="row">
             <BlogDetailsSection data={blogData} />

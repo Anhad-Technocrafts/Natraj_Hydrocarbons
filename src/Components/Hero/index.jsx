@@ -26,6 +26,13 @@ export default function HeroSection({ data }) {
               ></p>
 
               <div className="cs_hero_btns">
+                <Link
+                  to={data.btnUrl1}
+                  data-aos="fade-right"
+                  className="cs_btn cs_style_1 cs_bold cs_heading_color cs_white_bg wow fadeInLeft"
+                >
+                  {data.btnText1}
+                </Link>
                 <a
                   href={data.btnUrl2}
                   target="_blank"
@@ -35,13 +42,6 @@ export default function HeroSection({ data }) {
                 >
                   {data.btnText2}
                 </a>
-                <Link
-                  to={data.btnUrl1}
-                  data-aos="fade-right"
-                  className="cs_btn cs_style_1 cs_bold cs_heading_color cs_white_bg wow fadeInLeft"
-                >
-                  {data.btnText1}
-                </Link>
                 {/* <Link
                   to={data.btnUrl2}
                   data-aos="fade-left"

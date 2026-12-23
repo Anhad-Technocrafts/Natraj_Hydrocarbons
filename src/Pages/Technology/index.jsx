@@ -104,7 +104,7 @@ const ourTechApartData = [
     id: 4,
     icon: '/assets/img/high_calorific_img.png',
     title: 'Scalable Infrastructure',
-    desc: 'Currently producing 150,000 litres/month, expanding to 350,000 litres/month.'
+    desc: 'Our continuous demo reactor processes about 2.4 tonnes of plastic a day. We plan to scale this design for commercial production.'
   }
 ]
 

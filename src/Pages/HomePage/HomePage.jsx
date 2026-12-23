@@ -1,3 +1,4 @@
+import Expansion from "../../Components/Expansion";
 import React from "react";
 import HeroSection from "../../Components/Hero";
 import ValueSection from "../../Components/ValueSection";
@@ -16,9 +17,9 @@ const heroData = {
   // title: "FROM TRASH <b>TO SUPER FUEL</b>",
   title: "NATARAJ HYDROCARBONS",
   subtitle:
-    "Harnessing Advance Technology, we convert non-recyclable plastic waste to sustainable, eco-friendly, high-performing RDF Fuel (or Super Fuel) for factories — saving costs, cutting emissions, and closing the loop.",
-  btnText1: "Get Super Fuel",
-  btnUrl1: "/contact",
+    "Waste plastic in. Fuel oil out. We turn non-recyclable plastic into Super Fuel for factories. Our next plant aims to produce 100 tonnes of oil a day.",
+  btnText1: "Investor Overview",
+  btnUrl1: "/investors",
   btnText2: "Download Brochure",
   btnUrl2: "/assets/Nataraj_Hydrocarbons_Brochure.pdf",
 
@@ -44,9 +45,9 @@ const heroData = {
 const valueData = {
   sectionTitle: "VALUES",
   values: [
-    { value: '1800+', text: "Tons of Plastic Waste Processed" },
-    { value: '150K+', text: "Litres per Month of Clean Fuel Produced" },
-    { value: '100%', text: "Repeat Orders from Industrial Clients" },
+    { value: '7,280', text: "Tonnes of Plastic Waste Processed" },
+    { value: '7.5', text: "Tonnes of Oil Produced per Day" },
+    { value: '100', text: "Tonnes of Oil per Day Planned" },
     // { value: '0*', text: "Sulphur in Every Litre" }
   ],
 };
@@ -247,6 +248,7 @@ export default function HomePage() {
     <>
       <HeroSection data={heroData} />
       <ValueSection data={valueData} />
+      <Expansion />
       <FeatureSection data={featureData} />
       <WorkingProcess data={workingProcessData} />
       {/* <ServicesSection data={servicesData} /> */}

@@ -24,8 +24,8 @@ const serviceDetailsData = {
     bgImage: "/assets/img/cta_bg_4.jpg",
   },
   description: `
-    Our flagship product, RDF Oil (Refuse-Derived Fuel Oil), is a sulphur-free, high-calorific industrial fuel derived entirely from non-recyclable plastic waste. Designed as a drop-in replacement for furnace oil, LDO, and LSHS, it offers better efficiency, cleaner emissions, and a measurable cost advantage.
-From steel plants to textile units, industries across India are switching to RDF Oil to cut costs — and carbon.
+    Our flagship product, RDF Oil (Refuse-Derived Fuel Oil), turns non-recyclable plastic into high-calorific industrial fuel for steel plants, textile units and chemical processors. We sell Super Fuel as industrial fuel oil, not certified LDO.
+    <br /><br />Considering a switch from furnace oil, LDO or LSHS? Ask us for the R.V. Briggs and SGS India test results and a trial to assess burner compatibility and fuel costs at your plant.
 
   `,
   brochureButtonText: "Download Brochure",
