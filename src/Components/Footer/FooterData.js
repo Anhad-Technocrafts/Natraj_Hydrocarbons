@@ -4,6 +4,7 @@ export const FooterData = {
   menus: [
     { title: "COMPANY", links: [
       { label: "Investors", url: "/investors" },
+      { label: "Press", url: "/press" },
       { label: "About us", url: "/about" },
     ] },
     { title: "PRODUCTION", links: [

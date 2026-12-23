@@ -1,18 +1,7 @@
+import { TechnologyIntro, ProcessLine } from "../../Components/Illustrations";
 import { FuelReport, Story } from "../../Components/Story";
-import React from "react";
-import PageHeading from "../../Components/PageHeading";
-import AboutUs from "../../Components/Aboutus";
-import Vission from "../../Components/Vission/Vission";
-import ValueSection from "../../Components/ValueSection";
-import FeatureSection from "../../Components/FeatureSection";
-import TeamMember from "../../Components/Team";
-import BrandSection from "../../Components/BrandSection";
-import WorkSection1 from "../../Components/WorksSection/WorkSection1";
-import CardSection from "../../Components/CardSection";
 import { pageTitle } from "../../helper";
 import CTASection from "../../Components/CTASection";
-import AnimatedTimeline from "../../Components/Aboutus/AnimatedTimeline";
-import CoreValuesSection from "../../Components/Aboutus/CoreValuesSection";
 
 
 import { useEffect } from "react";
@@ -20,31 +9,6 @@ import Aos from "aos";
 import OurProcess from "../../Components/OurProcess";
 import OurTechApart from "../../Components/OurTechApart";
 import IndustrialApplicationComponent from "../../Components/IndustrialApplication";
-import TechSpecsSnapshot from "../../Components/TechSpecsSnapshot";
-import TechnologyHeroSection from "../../Components/TechnologyHeroSection";
-
-const BreadcrumbsData = {
-  backgroundImage: "/assets/img/technology-banner.jpg",
-  title: "A reactor that keeps running.",
-  breadcrumbs: [
-    { label: "Home", link: "/" },
-    { label: "Technology", active: true },
-  ],
-};
-
-
-const technologyHeroSectionData = {
-  introduction: "A batch reactor heats plastic, cools down and stops for cleaning before the next load. That’s how our three production reactors work today.",
-  introduction1: "Our continuous demo takes in fresh plastic while oil and solid char come out. We designed and built it at Moyna.",
-  introduction2: "It processes about 2.4 tonnes of plastic a day. The next test is keeping that rhythm in a much larger vessel.",
-  video: {
-    videoUrl: "/assets/videos/nhc_feature_video.mp4",
-    backgroundImage: "/assets/img/technology_image1.jpg",
-  },
-  cta: {
-    backgroundImage: "/assets/img/technology_image1.jpg",
-  },
-};
 
 const ourProcessData = [
   {
@@ -126,8 +90,7 @@ export default function TechnologyPage() {
   pageTitle("Technology | NHC");
   return (
     <>
-      <PageHeading data={BreadcrumbsData} />
-      <TechnologyHeroSection data={technologyHeroSectionData} />
+      <TechnologyIntro />
       <section>
         <div className="container">
           <div className="cs_slider cs_style_1 cs_slider_gap_24">
@@ -142,6 +105,7 @@ export default function TechnologyPage() {
           </div>
         </div>
       </section>
+      <ProcessLine />
       <OurProcess data={ourProcessData} />
       <section>
         <div className="container">
@@ -177,7 +141,7 @@ export default function TechnologyPage() {
       <IndustrialApplicationComponent data={industrialApplicationData} />
       <Story label="After purification" title="One oil, several possible destinations" items={[
         ["Today", "Factories use our oil in industrial heating applications.", "/superfuel", "Explore Super Fuel"],
-        ["Next", "We’re evaluating ways to reduce chlorine, silicon and metals for petrochemical buyers."],
+        ["Next", "Purified oil could replace some crude-derived naphtha in new plastics. SGS measured 138 mg/kg of organic chloride in June 2026. We’re testing how to reduce chlorine, silicon and metals further."],
         ["Further ahead", "Export markets and methanol production are possibilities we’re exploring.", "/investors", "See the expansion plan"],
       ]} />
       <CTASection data={ctaData} />

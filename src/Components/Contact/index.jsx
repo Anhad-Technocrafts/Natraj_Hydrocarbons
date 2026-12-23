@@ -6,6 +6,7 @@ const topics = {
   fuel: "Buying Super Fuel",
   plastic: "Supplying waste plastic",
   technology: "Technology",
+  certificate: "Request an ISCC PLUS certificate copy",
   other: "Something else",
 };
 
@@ -44,6 +45,7 @@ export default function ContactSection({ data }) {
     <section className="container nhc-story nhc-contact">
       <div className="row gy-5">
         <div className="col-lg-7 pe-lg-5">
+          <p className="nhc-kicker">Investors · Buyers · Suppliers</p>
           <h2>Write to us</h2>
           <form onSubmit={submit}>
             <label>What’s it about?
@@ -55,7 +57,7 @@ export default function ContactSection({ data }) {
             <label>Company or municipality<input name="company" autoComplete="organization" /></label>
             <label>Email<input name="email" required type="email" autoComplete="email" /></label>
             <label>Phone or WhatsApp (optional)<input name="mobile" type="tel" autoComplete="tel" /></label>
-            <label>Message<textarea name="message" rows={5} required placeholder="For fuel or plastic, include the monthly quantity and your location." /></label>
+            <label>Message<textarea name="message" rows={5} required placeholder="Investors, tell us what you invest in. For fuel or plastic, include monthly quantity and location." /></label>
             <div className="nhc-actions">
               <button className="nhc-button" type="submit" value="draft" disabled={status === "sending"}>Prepare my email ↗</button>
               <button className="nhc-send" type="submit" value="send" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send via website"}</button>

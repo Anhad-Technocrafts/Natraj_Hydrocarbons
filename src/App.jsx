@@ -100,7 +100,8 @@ import ProjectPage from "./Pages/ProjectPage";
 import ContactPage from "./Pages/ContactPage";
 import GalleryPage from "./Pages/GalleryPage";
 import BlogPage from "./Pages/BlogPage";
-import BlogDetailsPage from "./Pages/BlogsDetails";
+import Press from "./Pages/BlogsDetails";
+import Investors from "./Pages/Investors";
 import ServiceDetailsPage from "./Pages/ServiceDetails";
 import ProjectDetailsPage from "./Pages/ProjectDetails";
 import FaqPage from "./Pages/FaqPage";
@@ -152,7 +153,8 @@ function App() {
 
         <Route path="/" element={<Layout />}>
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/investors" element={<BlogDetailsPage />} />
+          <Route path="/investors" element={<Investors />} />
+          <Route path="/press" element={<Press />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/technology" element={<TechnologyPage />} />
 

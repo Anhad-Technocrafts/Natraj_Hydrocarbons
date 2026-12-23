@@ -1,6 +1,7 @@
-import { Story } from "../../Components/Story";
+import { Bengal } from "../../Components/Illustrations";
+import { Story, Certificate } from "../../Components/Story";
 import React from "react";
-import PageHeading from "../../Components/PageHeading";
+
 import AboutUs from "../../Components/Aboutus";
 import Vission from "../../Components/Vission/Vission";
 import ValueSection from "../../Components/ValueSection";
@@ -17,15 +18,6 @@ import CoreValuesSection from "../../Components/Aboutus/CoreValuesSection";
 
 import { useEffect } from "react";
 import Aos from "aos";
-
-const BreadcrumbsData = {
-  backgroundImage: "/assets/img/about_heading_bg.jpg",
-  title: "The people behind Trash to Tank.",
-  breadcrumbs: [
-    { label: "Home", link: "/" },
-    { label: "About", active: true },
-  ],
-};
 
 const aboutUsData = {
   title: "Why <span>Nataraj?</span>",
@@ -210,7 +202,7 @@ export default function AboutPage() {
   pageTitle("About Us | NHC");
   return (
     <>
-      <PageHeading data={BreadcrumbsData} />
+      <Bengal />
       <AboutUs data={aboutUsData} />
       {/* <div className="cs_heading_bg cs_white_color">
         <ValueSection data={valueData} />
@@ -278,8 +270,8 @@ export default function AboutPage() {
       <Story label="How we work" title="From the plant to the boardroom" items={[
         ["Governance", "Nirmal Rajaram, Managing Partner of Altirra Ventures, serves as a non-executive director and supports business development."],
         ["Independent testing", "We share measured fuel properties so buyers can judge the oil against their own requirements.", "/superfuel", "See the results"],
-        ["Moyna", "Our ISCC PLUS certificate covered collection and pyrolysis from 27 October 2025 to 26 October 2026. Renewal is underway.", "/investors", "Explore the next plant"],
-      ]} />
+        ["Moyna", "Our plant has West Bengal Pollution Control Board consent and NHC is MSME registered. Our ISCC PLUS certificate covered collection and pyrolysis from 27 October 2025 to 26 October 2026. Renewal is underway.", "/investors", "Explore the next plant"],
+      ]}><Certificate /></Story>
       {/* <BrandSection data={brandLogos} /> */}
       {/* <WorkSection1 data={WorkingData} /> */}
       {/* <CardSection data={cardData} /> */}

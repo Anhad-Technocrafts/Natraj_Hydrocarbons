@@ -1,9 +1,10 @@
+import { Certificate } from "../Story";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./expansion.scss";
 
 const milestones = [
-  ["At Moyna", "Three batch reactors produce about 7.5 tonnes of oil a day. Kolkata, Baidyabati and other municipalities supply around 250 tonnes of plastic a month, alongside waste from industrial suppliers."],
+  ["At Moyna", "Three batch reactors produce about 7.5 tonnes of oil a day. Kolkata and Baidyabati supply around 250 tonnes of plastic a month, alongside waste from industrial suppliers."],
   ["Continuous production", "Our team designed and built a demonstration reactor that processes about 2.4 tonnes of plastic a day. It can accept fresh material while the reactor runs."],
   ["The first commercial line", "We aim to produce 100 tonnes of oil a day. Depending on the feedstock, that could take up to 400 tonnes of municipal waste or about 200 tonnes of industrial plastic daily."],
   ["Further expansion", "Before building more plants, we need to show that a larger reactor can sustain the demo’s performance. We are also evaluating whether further purification could make our oil suitable for producing new plastic."],
@@ -64,7 +65,7 @@ export default function Expansion({ detailed = false }) {
       </div>
       {detailed && (
         <>
-          <h2 className="nhc-section">The path to 100 tonnes a day</h2>
+          <h2 className="nhc-section">Inside the production plan</h2>
           <ol className="row gy-4 list-unstyled">
             {milestones.map(([title, copy], index) => (
               <li key={title} className="col-md-6 col-xl-3">
@@ -81,7 +82,8 @@ export default function Expansion({ detailed = false }) {
             </div>
             <div className="col-lg-7">
               <p>We turn plastic that conventional recyclers cannot use into industrial fuel. We track the waste we process separately from carbon savings. Assessing our climate impact also means accounting for the emissions when customers burn the oil.</p>
-              <p>Moyna’s ISCC PLUS certificate covered collection and pyrolysis from 27 October 2025 to 26 October 2026. Renewal is pending. We are also exploring approved uses for the solid char left after pyrolysis.</p>
+              <p>We’re evaluating approved uses for the solid char left after pyrolysis.</p>
+              <Certificate />
               <Link className="nhc-link" to="/contact?topic=investing">Talk to the founders →</Link>
             </div>
           </div>

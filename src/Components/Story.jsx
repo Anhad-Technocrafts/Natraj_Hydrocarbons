@@ -31,6 +31,11 @@ export function Plant() {
           <Link to="/technology">See how it works →</Link>
         </div>
       </div>
+      <div className="nhc-gallery">
+        {Object.entries({reactor: "The batch reactor", loading: "Loading the reactor", control: "The control panel", tanker: "The fuel tanker"}).map(([file, caption]) => (
+          <figure key={file}><img loading="lazy" src={`/assets/img/moyna/${file}.jpg`} alt={caption} /><figcaption>{caption}</figcaption></figure>
+        ))}
+      </div>
     </section>
   );
 }
@@ -57,4 +62,13 @@ export function FuelReport() {
       </div>
     </section>
   );
+}
+
+export function Certificate() {
+  return <details className="nhc-detail">
+    <summary>ISCC PLUS certificate details</summary>
+    <p>Alcumus ISOQAR Ltd issued <strong>ISCC-PLUS-Cert-GB206-20259031</strong> for Moyna’s collecting point and pyrolysis plant. The scope covered mixed plastic waste as input and pyrolysis oil as output.</p>
+    <p>Valid from 27 October 2025 to 26 October 2026. Renewal is pending.</p>
+    <Link className="nhc-link" to="/contact?topic=certificate">Request a certificate copy →</Link>
+  </details>;
 }

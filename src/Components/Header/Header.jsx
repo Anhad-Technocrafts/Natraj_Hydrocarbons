@@ -10,6 +10,7 @@ const data = {
     { label: "SUPER FUEL", href: "/superfuel" },
     { label: "TECHNOLOGY", href: "/technology" },
     { label: "ABOUT US", href: "/about" },
+    { label: "PRESS", href: "/press" },
     { label: "CONTACT US", href: "/contact" },
 
   ],

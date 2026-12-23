@@ -23,7 +23,7 @@ export default function HeroSection() {
           itemOne={<ReactCompareSliderImage src="/assets/img/waste_plastic_hero.png" alt="Waste plastic" />}
           itemTwo={<ReactCompareSliderImage src="/assets/img/nhc_fuel_to_factory_hero.png" alt="Super Fuel tanker delivering oil to a factory" />}
         />
-        <p className="nhc-hint">↔ &nbsp; Slide to turn waste into fuel</p>
+        <p className="nhc-hint">↔ &nbsp; Slide to turn waste into fuel · Illustration</p>
       </div>
     </section>
   );
